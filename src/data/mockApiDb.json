@@ -1,0 +1,10 @@
+{
+  "users": [
+    { "id": 101, "name": "Aarav Menon", "role": "Super Admin" },
+    { "id": 102, "name": "Meera Shah", "role": "Finance Manager" }
+  ],
+  "reports": [
+    { "id": 1, "name": "Sales Performance", "category": "Sales" },
+    { "id": 2, "name": "Finance Control Tower", "category": "Finance" }
+  ]
+}
