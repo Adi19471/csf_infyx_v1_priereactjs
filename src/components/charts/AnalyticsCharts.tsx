@@ -1,10 +1,11 @@
 import Chart from 'react-apexcharts'
+import type { ApexOptions } from 'apexcharts'
 import { memo } from 'react'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { gateChartSeries } from '../../data/gateOpsData'
 
 function AnalyticsChartsBase() {
-  const apexOptions = {
+  const apexOptions: ApexOptions = {
     chart: { toolbar: { show: false }, sparkline: { enabled: false } },
     colors: ['#2563eb', '#0f766e'],
     labels: ['Gate In', 'Gate Out', 'Pending'],

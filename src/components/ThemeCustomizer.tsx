@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Button } from 'primereact/button'
 import { Dropdown } from 'primereact/dropdown'
 import { InputNumber } from 'primereact/inputnumber'
@@ -278,6 +278,8 @@ const componentThemes = [
   { name: 'Sea', primary: '#26a69a', accent: '#2563eb', warning: '#f59e0b', glow: 'rgba(38, 166, 154, 0.18)' },
 ]
 
+type CssVarStyle = CSSProperties & Record<`--${string}`, string>
+
 export function ThemeCustomizer() {
   const [open, setOpen] = useState(false)
   const { theme, setTheme, resetTheme, setSidebarCollapsed } = useAppStore()
@@ -332,7 +334,7 @@ export function ThemeCustomizer() {
                 key={item.name}
                 type="button"
                 title={item.name}
-                style={{ '--swatch-color': item.sidebar }}
+                style={{ '--swatch-color': item.sidebar } as CssVarStyle}
                 onClick={() => setTheme({ sidebar: item.sidebar, sidebarText: item.sidebarText, navbar: item.navbar, border: item.border })}
               >
                 <span>{item.name}</span>
@@ -351,7 +353,7 @@ export function ThemeCustomizer() {
                 key={item.name}
                 type="button"
                 title={item.name}
-                style={{ '--swatch-color': item.primary }}
+                style={{ '--swatch-color': item.primary } as CssVarStyle}
                 onClick={() => setTheme({ primary: item.primary, accent: item.accent, warning: item.warning, glow: item.glow })}
               >
                 <span>{item.name}</span>
@@ -379,7 +381,7 @@ export function ThemeCustomizer() {
                 type="button"
                 onClick={() => setTheme({ ...preset, mode: preset.mode || theme.mode })}
               >
-                <span className="preset-preview" style={{ '--preset-sidebar': preset.sidebar, '--preset-primary': preset.primary, '--preset-accent': preset.accent, '--preset-warning': preset.warning, '--preset-ground': preset.ground }}>
+                <span className="preset-preview" style={{ '--preset-sidebar': preset.sidebar, '--preset-primary': preset.primary, '--preset-accent': preset.accent, '--preset-warning': preset.warning, '--preset-ground': preset.ground } as CssVarStyle}>
                   <span className="preset-icon"><PresetIcon size={22} aria-hidden="true" /></span>
                   <i />
                   <i />

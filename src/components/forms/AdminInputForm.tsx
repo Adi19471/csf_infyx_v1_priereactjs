@@ -9,6 +9,22 @@ import { InputTextarea } from 'primereact/inputtextarea'
 import { MultiSelect } from 'primereact/multiselect'
 import * as yup from 'yup'
 
+type AdminFormValues = {
+  name: string
+  code: string
+  module: string
+  owner: string
+  phone: string
+  access: string[]
+  effectiveDate: Date | null
+  notes: string
+}
+
+type AdminInputFormProps = {
+  mode?: 'screen' | 'report'
+  onSubmit?: (values: AdminFormValues) => void
+}
+
 const schema = yup.object({
   name: yup.string().required('Name is required'),
   code: yup.string().required('Code is required'),
@@ -17,9 +33,9 @@ const schema = yup.object({
   effectiveDate: yup.date().required('Date is required'),
 })
 
-export function AdminInputForm({ mode = 'screen', onSubmit }) {
-  const { control, handleSubmit, formState } = useForm({
-    resolver: yupResolver(schema),
+export function AdminInputForm({ mode = 'screen', onSubmit }: AdminInputFormProps) {
+  const { control, handleSubmit, formState } = useForm<AdminFormValues>({
+    resolver: yupResolver(schema) as any,
     defaultValues: {
       name: '',
       code: '',
@@ -32,10 +48,10 @@ export function AdminInputForm({ mode = 'screen', onSubmit }) {
     },
   })
 
-  const submit = (values) => onSubmit?.(values)
+  const submit = (values: AdminFormValues) => onSubmit?.(values)
 
   return (
-    <form className="enterprise-form" onSubmit={handleSubmit(submit)}>
+    <form className="enterprise-form" onSubmit={handleSubmit(submit as any)}>
       <section className="form-section">
         <header>
           <h3>{mode === 'report' ? 'Report Definition' : 'Administration Details'}</h3>

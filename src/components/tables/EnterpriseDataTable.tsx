@@ -8,11 +8,21 @@ import { ContextMenu } from 'primereact/contextmenu'
 import { exportCsv, exportExcel, exportPdf } from '../../utils/exporters'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 
-export function EnterpriseDataTable({ rows, title = 'Enterprise DataTable', virtualRows = false, onNew, onRowOpen }) {
+type TableRow = Record<string, unknown>
+
+type EnterpriseDataTableProps = {
+  rows: TableRow[]
+  title?: string
+  virtualRows?: boolean
+  onNew?: () => void
+  onRowOpen?: (row: TableRow) => void
+}
+
+export function EnterpriseDataTable({ rows, title = 'Enterprise DataTable', virtualRows = false, onNew, onRowOpen }: EnterpriseDataTableProps) {
   const [globalFilter, setGlobalFilter] = useState('')
   const debouncedFilter = useDebouncedValue(globalFilter, 180)
   const [selectedRows, setSelectedRows] = useState([])
-  const [expandedRows, setExpandedRows] = useState(null)
+  const [expandedRows, setExpandedRows] = useState<any>(null)
   const columns = useMemo(() => Object.keys(rows[0] || {}).map((field) => ({ field, header: field.replace(/([A-Z])/g, ' $1') })), [rows])
   const [visible, setVisible] = useState([])
   const cmItems = [{ label: 'Export CSV', icon: 'pi pi-download', command: () => exportCsv(rows) }]
@@ -20,7 +30,7 @@ export function EnterpriseDataTable({ rows, title = 'Enterprise DataTable', virt
   const effectiveVisible = visible.filter((field) => availableFields.includes(field))
   const visibleFields = effectiveVisible.length ? effectiveVisible : availableFields.slice(0, 9)
   const useVirtualRows = virtualRows && rows.length > 120
-  const openFromRow = (event) => {
+  const openFromRow = (event: any) => {
     const target = event.originalEvent?.target
     if (target?.closest?.('button, input, textarea, .p-checkbox, .p-column-filter-menu-button, .p-row-toggler')) return
     onRowOpen?.(event.data)
@@ -78,7 +88,7 @@ export function EnterpriseDataTable({ rows, title = 'Enterprise DataTable', virt
         onRowToggle={(event) => setExpandedRows(event.data)}
         onRowClick={openFromRow}
         onRowDoubleClick={(event) => onRowOpen?.(event.data)}
-        rowExpansionTemplate={(row) => <div className="row-expansion">Server-side API payload preview for {row.id || row.name}.</div>}
+        rowExpansionTemplate={(row: TableRow) => <div className="row-expansion">Server-side API payload preview for {String(row.id || row.name || 'record')}.</div>}
       >
         <Column expander style={{ width: '3rem' }} />
         <Column selectionMode="multiple" headerStyle={{ width: '3rem' }} />

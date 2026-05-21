@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'
@@ -14,6 +14,8 @@ import loginAdminImage from '../../assets/login/login-admin.png'
 import loginFinanceImage from '../../assets/login/login-finance.png'
 import loginOperatorImage from '../../assets/login/login-operator.png'
 import loginPartnerImage from '../../assets/login/login-partner.png'
+
+type CssVarStyle = CSSProperties & Record<`--${string}`, string>
 
 const schema = yup.object({
   email: yup.string().email().required(),
@@ -123,7 +125,7 @@ export default function Login() {
   }
 
   return (
-    <form className={`auth-card auth-card-modern login-page-card login-page-${activeModel.id}`} style={{ '--login-preview-image': `url(${activeModel.image})` }} onSubmit={handleSubmit(onSubmit)}>
+    <form className={`auth-card auth-card-modern login-page-card login-page-${activeModel.id}`} style={{ '--login-preview-image': `url(${activeModel.image})` } as CssVarStyle} onSubmit={handleSubmit(onSubmit)}>
       <div className="auth-card-head auth-card-head-modern">
         <span className="brand-mark">OC</span>
         <div>

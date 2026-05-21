@@ -1,7 +1,11 @@
-import { Component } from 'react'
+import { Component, type ReactNode } from 'react'
 import { Button } from 'primereact/button'
 
-export class ErrorBoundary extends Component {
+type ErrorBoundaryProps = {
+  children: ReactNode
+}
+
+export class ErrorBoundary extends Component<ErrorBoundaryProps, { hasError: boolean }> {
   state = { hasError: false }
 
   static getDerivedStateFromError() {

@@ -92,7 +92,7 @@ export default function Settings() {
               <div><span>Email digest</span><InputSwitch checked /></div>
               <div><span>Approval alerts</span><InputSwitch checked /></div>
               <div><span>Security alerts</span><InputSwitch checked /></div>
-              <div><span>Weekly reports</span><InputSwitch /></div>
+              <div><span>Weekly reports</span><InputSwitch checked={false} /></div>
             </div>
           </article>
         </TabPanel>
@@ -106,7 +106,7 @@ export default function Settings() {
             </div>
             <div className="settings-list">
               <div><span>MFA required</span><InputSwitch checked /></div>
-              <div><span>IP allowlist</span><InputSwitch /></div>
+              <div><span>IP allowlist</span><InputSwitch checked={false} /></div>
               <div><span>Export approval</span><InputSwitch checked /></div>
             </div>
             <Button label="Download login history" icon="pi pi-download" />
@@ -122,7 +122,7 @@ export default function Settings() {
               <label><span>Audit retention</span><Dropdown value="180 days" options={['90 days', '180 days', '365 days']} /></label>
             </div>
             <div className="settings-list">
-              <div><span>Auto-save table filters</span><InputSwitch /></div>
+              <div><span>Auto-save table filters</span><InputSwitch checked={false} /></div>
               <div><span>Include headers in export</span><InputSwitch checked /></div>
               <div><span>Mask sensitive fields</span><InputSwitch checked /></div>
             </div>

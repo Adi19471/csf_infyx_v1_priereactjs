@@ -1,7 +1,17 @@
 import { Sidebar } from 'primereact/sidebar'
 import { Button } from 'primereact/button'
+import type { ReactNode } from 'react'
 
-export function EnterpriseDrawer({ visible, onHide, title, subtitle, children, footer }) {
+type EnterpriseDrawerProps = {
+  visible: boolean
+  onHide: () => void
+  title: ReactNode
+  subtitle?: ReactNode
+  children: ReactNode
+  footer?: ReactNode
+}
+
+export function EnterpriseDrawer({ visible, onHide, title, subtitle, children, footer }: EnterpriseDrawerProps) {
   return (
     <Sidebar visible={visible} position="right" fullScreen onHide={onHide} className="enterprise-drawer">
       <div className="drawer-shell">
